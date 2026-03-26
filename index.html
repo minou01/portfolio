@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+  <link rel="icon" type="image" href="/logo.ico">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f5f2ee;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --muted: #515151;
+      --accent: #c1440e;
+      --border: #e0dbd4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      background-color: rgb(245, 245, 245);
+    
+    }
+
+ 
+    #edit-btn {
+      position: fixed;
+      top: 20px; right: 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      z-index: 999;
+      transition: opacity .2s, transform .2s;
+    }
+    #edit-btn:hover { opacity: .85; transform: scale(1.04); }
+
+    
+    .hero {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 100px 32px 60px;
+      
+    }
+    .hero-label {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 520px;
+    }
+
+   
+    section {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-top: 1px solid var(--border);
+    }
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 28px;
+    }
+
+    
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+    }
+    .skills-list li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color .2s;
+    }
+    .skills-list li:hover { border-color: var(--accent); }
+
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: box-shadow .2s;
+    }
+    .project-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.07); }
+    .project-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .project-card p  { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    
+    .contact-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .contact-links a {
+      display: inline-block;
+      padding: 10px 24px;
+      border: 1.5px solid var(--text);
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text);
+      transition: background .2s, color .2s;
+    }
+    .contact-links a:hover { background: var(--text); color: var(--bg); }
+
+    
+    [contenteditable="true"] {
+      outline: none;
+      border-bottom: 2px dashed var(--accent);
+      cursor: text;
+    }
+    [contenteditable="true"]:focus {
+      background: rgba(193,68,14,.06);
+      border-radius: 4px;
+    }
+
+    
+    .add-btn, .remove-btn {
+      display: none;
+      background: none;
+      border: 1.5px dashed var(--accent);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 14px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .remove-btn {
+      float: right;
+      margin-top: -4px;
+      border-color: #bbb;
+      color: #bbb;
+      font-size: 11px;
+      padding: 3px 8px;
+    }
+    body.editing .add-btn,
+    body.editing .remove-btn { display: inline-block; }
+    .remove-btn:hover { border-color: #e55; color: #e55; }
+    .add-btn:hover { opacity: .75; }
+  </style>
+</head>
+<body>
+
+
+
+
+<div class="hero">
+  <p class="hero-label" contenteditable="false">Portfolio</p>
+  <h1 contenteditable="false">Hi, I'm <span id="name-span">Amine</span></h1>
+  <p contenteditable="false" id="bio">
+    A passionate Video &amp; Photo Editor who loves Making good Edits and Creatives and Take them somewhere great.
+  </p>
+</div>
+
+
+<section id="skills-section">
+  <h2>Skills</h2>
+  <ul class="skills-list" id="skills-list">
+    <li contenteditable="false">Video &amp; Photo Editing</li>
+    <li contenteditable="false">Simple 3D</li>
+    <li contenteditable="false">After effects</li>
+    <li contenteditable="false">Motion Graphics</li>
+    
+  </ul>
+  <button class="add-btn" onclick="addSkill()">+ Add Skill</button>
+</section>
+
+
+<section id="projects-section">
+  <h2>Projects</h2>
+  <div class="projects-grid" id="projects-grid">
+
+    <div class="project-card">
+      <button class="remove-btn" onclick="removeCard(this)">✕ remove</button>
+      <h3 contenteditable="false">Video and Photo editing</h3>
+      <p contenteditable="false">Basic Effects needed in all kinds of content</p>
+    </div>
+
+    <div class="project-card">
+      <button class="remove-btn" onclick="removeCard(this)">✕ remove</button>
+      <h3 contenteditable="false">Motion Graphics</h3>
+      <p contenteditable="false">Simple and attractive for more audience</p>
+    </div>
+
+    <div class="project-card">
+      <button class="remove-btn" onclick="removeCard(this)">✕ remove</button>
+      <h3 contenteditable="false">3D</h3>
+      <p contenteditable="false">Basic 3d scenes</p>
+    </div>
+
+
+  </div>
+  <br>
+  <h2>So </h2>
+  <p contenteditable="false" id="bio" >
+   If you want to see my works You Can find some of them in my Contacts or By Dm Privately
+   </p>
+  <button class="add-btn" onclick="addProject()">+ Add Project</button>
+</section>
+
+
+<section>
+  <h2>Contact</h2>
+  <div class="contact-links">
+    <a  contenteditable="false" id="email-link">aminchatabi01@example.com</a>
+    <a href="https://www.instagram.com/min_0u_" contenteditable="false" id="github-link">instagram</a>
+    <a href="https://t.me/min_0u" contenteditable="false" id="linkedin-link">Telegram</a>
+  </div>
+</section>
+
+<script>
+  let editing = false;
+
+  function toggleEdit() {
+    editing = !editing;
+    const btn = document.getElementById('edit-btn');
+
+    
+    document.querySelectorAll('[contenteditable]').forEach(el => {
+      el.contentEditable = editing ? 'true' : 'false';
+    });
+
+    document.body.classList.toggle('editing', editing);
+    btn.textContent = editing ? '✅ Done Editing' : '✏️ Edit Portfolio';
+  }
+
+  function addSkill() {
+    const li = document.createElement('li');
+    li.contentEditable = 'true';
+    li.textContent = 'New Skill';
+    document.getElementById('skills-list').appendChild(li);
+    li.focus();
+
+    
+    const range = document.createRange();
+    range.selectNodeContents(li);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+  }
+
+  function addProject() {
+    const card = document.createElement('div');
+    card.className = 'project-card';
+    card.innerHTML = `
+      <button class="remove-btn" onclick="removeCard(this)">✕ remove</button>
+      <h3 contenteditable="true">New Project</h3>
+      <p contenteditable="true">Describe your project here.</p>
+    `;
+    document.getElementById('projects-grid').appendChild(card);
+    card.querySelector('h3').focus();
+  }
+
+  function removeCard(btn) {
+    btn.closest('.project-card').remove();
+  }
+</script>
+</body>
+</html>
